@@ -4,12 +4,39 @@
 <meta charset="UTF-8">
 <title>Tetris</title>
 <style>
-  body { background: black; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-  canvas { background: #111; display: block; }
+  body { 
+    background: black; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    margin: 0; 
+    font-family: sans-serif;
+    color: white;
+  }
+  #controls {
+    text-align: center;
+    margin: 10px;
+    font-size: 16px;
+  }
+  canvas { 
+    background: #111; 
+    display: block; 
+  }
+  #score {
+    margin-top: 10px;
+    font-size: 18px;
+  }
 </style>
 </head>
 <body>
+
+<div id="controls">
+  Controls: ← → Move | ↓ Drop | Q/W Rotate
+</div>
+
 <canvas id="tetris" width="240" height="400"></canvas>
+<div>Score: <span id="score">0</span></div>
+
 <script>
 const canvas = document.getElementById('tetris');
 const context = canvas.getContext('2d');
@@ -220,8 +247,6 @@ const player = {
 playerReset();
 update();
 </script>
-<div style="color:white; text-align:center; font-family: sans-serif; margin-top:10px;">
-    Score: <span id="score">0</span>
-</div>
+
 </body>
 </html>
